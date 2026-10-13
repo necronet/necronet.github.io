@@ -16,7 +16,7 @@ body {
 
 .container {
   margin: 0 auto;
-  max-width: 760px;
+  max-width: 900px;
   padding: 0 22px;
   width: 100%;
 }
@@ -186,6 +186,10 @@ nav {
 }
 
 .post {
+  background: $white;
+  border-radius: 6px;
+  padding: 24px;
+
   h1:first-child {
     margin-top: 0;
   }
@@ -226,6 +230,10 @@ nav {
     background: transparent;
     padding: 0;
   }
+}
+
+.entry .result-image {
+  width: min(100%, 520px);
 }
 
 .wrapper-footer {
