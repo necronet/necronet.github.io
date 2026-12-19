@@ -2,26 +2,34 @@
 layout: default
 ---
 
-<div class="posts">
-  {% for post in site.posts %}
-    <article class="post">
-      {% if post.tags contains "welcome" %}
-        <h1>{{ post.title }}</h1>
-      {% else %}
-        <h1><a href="{{ site.baseurl }}{{ post.url }}">{{ post.title }}</a></h1>
-      {% endif %}
+<section class="intro">
+  <h1>A random walk through<br class="desktop-break"> AI &amp; software.</h1>
+  <p>Hi, I'm <a href="{{ '/about/' | relative_url }}">Jose Ayerdis</a>, a software engineer and computer science professor in Nicaragua. This is where I write about engineering, AI, and the projects I'm building.</p>
+  <a class="portrait-link" href="{{ '/about/' | relative_url }}" aria-label="About Jose Ayerdis">
+    <img class="portrait" src="{{ site.avatar | relative_url }}" alt="Jose Ayerdis" width="400" height="400">
+  </a>
+</section>
 
-      <div class="post-meta">{{ post.date | date: "%B %e, %Y" }}</div>
+{% assign latest = site.posts.first %}
+<section class="latest" aria-labelledby="latest-heading">
+  <h2 class="section-heading" id="latest-heading">Latest post</h2>
+  <article>
+    <time class="post-meta" datetime="{{ latest.date | date_to_xmlschema }}">{{ latest.date | date: "%B %-d, %Y" }}</time>
+    <h3><a href="{{ latest.url | relative_url }}">{{ latest.title }}</a></h3>
+    <p>{{ latest.excerpt | strip_html | normalize_whitespace | truncatewords: 75 }}</p>
+    <a class="text-link" href="{{ latest.url | relative_url }}">Read article &rarr;</a>
+  </article>
+</section>
 
-      <div class="entry">
-        {{ post.excerpt }}
+<section class="archive" aria-labelledby="archive-heading">
+  <h2 class="section-heading" id="archive-heading">Archive</h2>
+  {% for post in site.posts offset:1 %}
+    <article class="archive-row">
+      <time class="post-meta" datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %-d, %Y" }}</time>
+      <div>
+        <h3><a href="{{ post.url | relative_url }}">{{ post.title }}<span class="archive-arrow" aria-hidden="true">&rarr;</span></a></h3>
+        <p>{{ post.excerpt | strip_html | normalize_whitespace | truncatewords: 26 }}</p>
       </div>
-
-      {% if post.tags contains "welcome" %}
-        <div/>
-      {% else %}
-        <a href="{{ site.baseurl }}{{ post.url }}" class="read-more">Read More</a>
-      {% endif %}
     </article>
   {% endfor %}
-</div>
+</section>

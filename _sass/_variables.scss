@@ -1,27 +1,13 @@
-
-//
-// VARIABLES
-//
-// Colors
-$blue: #2f6f9f;
-
-// Grays
-$black: #000;
-$darkerGray: #222;
-$darkGray: #343a3f;
-$gray: #6b7280;
-$lightGray: #e5e7eb;
+$black: #111;
+$darkGray: #262626;
+$gray: #595959;
+$lightGray: #d6d6d6;
 $white: #fff;
-$offWhite: #f8f7f3;
+$offWhite: #f5f5f5;
 
-// Font stacks
-$helvetica: Helvetica, Arial, sans-serif;
-$helveticaNeue: "Helvetica Neue", Helvetica, Arial, sans-serif;
-$georgia: Georgia, serif;
+$bodyFont: "Instrument Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+$monoFont: ui-monospace, "SFMono-Regular", Consolas, monospace;
 
-$bodyFont: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
-
-// Mobile breakpoints
 @mixin mobile {
   @media screen and (max-width: 640px) {
     @content;

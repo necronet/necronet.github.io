@@ -1,48 +1,46 @@
 <!DOCTYPE html>
-<html>
+<html lang="{{ page.lang | default: 'en' }}">
   <head>
     <title>{% if page.title %}{{ page.title }} – {% endif %}{{ site.name }} – {{ site.description }}</title>
     {% seo %}
     {% include meta.html %}
 
-    <!--[if lt IE 9]>
-      <script src="http://html5shiv.googlecode.com/svn/trunk/html5.js"></script>
-    <![endif]-->
-
     <link rel="stylesheet" type="text/css" href="{{ site.baseurl }}/style.css" />
     <link rel="alternate" type="application/rss+xml" title="{{ site.name }} - {{ site.description }}" href="{{ site.baseurl }}/feed.xml" />
 
-    <!-- Created with Jekyll Now - http://github.com/barryclark/jekyll-now -->
   </head>
 
   <body>
+    <a class="skip-link" href="#main">Skip to content</a>
     <div class="wrapper-masthead">
       <div class="container">
-        <header class="masthead clearfix">
-          <a href="{{ site.baseurl }}/" class="site-avatar"><img src="{{ site.avatar }}" /></a>
-
-          <div class="site-info">
-            <h1 class="site-name"><a href="{{ site.baseurl }}/">{{ site.name }}</a></h1>
-            <p class="site-description">{{ site.description }}</p>
-          </div>
-
-          <nav>
-            <a href="{{ site.baseurl }}/">Blog</a>
-            <a target="__blank" href="{{ site.prinzapolka_url }}/">Prinzapolka</a>
-            <a href="{{ site.baseurl }}/about">About</a>
+        <header class="masthead">
+          <a class="site-name" href="{{ '/' | relative_url }}">{{ site.name }}<span class="wordmark-dot">.</span></a>
+          <nav aria-label="Main navigation">
+            <a href="{{ '/' | relative_url }}" {% if page.url == '/' %}aria-current="page"{% elsif page.layout == 'post' %}class="active"{% endif %}>Blog</a>
+            <a href="{{ '/portfolio/' | relative_url }}" {% if page.url == '/portfolio/' %}aria-current="page"{% endif %}>Portfolio</a>
+            <a href="{{ '/teaching/' | relative_url }}" {% if page.url == '/teaching/' %}aria-current="page"{% endif %}>Teaching</a>
+            <a href="{{ '/about/' | relative_url }}" {% if page.url == '/about/' %}aria-current="page"{% endif %}>About</a>
           </nav>
         </header>
       </div>
     </div>
 
-    <div id="main" role="main" class="container">
+    <main id="main" class="container">
       {{ content }}
-    </div>
+    </main>
 
     <div class="wrapper-footer">
       <div class="container">
         <footer class="footer">
-          {% include svg-icons.html %}
+          <p>© {{ site.time | date: '%Y' }} Jose Ayerdis</p>
+          <nav aria-label="Contact and links">
+            <a href="mailto:{{ site.footer-links.email }}">Email</a>
+            <a href="https://github.com/{{ site.footer-links.github }}">GitHub</a>
+            <a href="https://www.linkedin.com/in/{{ site.footer-links.linkedin }}">LinkedIn</a>
+            <a href="https://stackoverflow.com/{{ site.footer-links.stackoverflow }}">Stack Overflow</a>
+            <a href="{{ '/feed.xml' | relative_url }}">RSS</a>
+          </nav>
         </footer>
       </div>
     </div>
