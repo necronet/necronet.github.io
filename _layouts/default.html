@@ -19,7 +19,6 @@
           <nav aria-label="Main navigation">
             <a href="{{ '/' | relative_url }}" {% if page.url == '/' %}aria-current="page"{% elsif page.layout == 'post' %}class="active"{% endif %}>Blog</a>
             <a href="{{ '/portfolio/' | relative_url }}" {% if page.url == '/portfolio/' %}aria-current="page"{% endif %}>Portfolio</a>
-            <a href="{{ '/teaching/' | relative_url }}" {% if page.url == '/teaching/' %}aria-current="page"{% endif %}>Teaching</a>
             <a href="{{ '/about/' | relative_url }}" {% if page.url == '/about/' %}aria-current="page"{% endif %}>About</a>
           </nav>
         </header>

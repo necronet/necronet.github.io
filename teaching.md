@@ -2,6 +2,7 @@
 layout: page
 title: Teaching
 permalink: /teaching/
+published: false
 ---
 
 <section class="project-feature" markdown="1">

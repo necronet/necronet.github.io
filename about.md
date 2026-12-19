@@ -34,4 +34,4 @@ I work as an independent contractor for AI tools at FDL, teach computer science 
 
 ## Elsewhere
 
-Explore my [portfolio]({{ '/portfolio/' | relative_url }}) and [teaching]({{ '/teaching/' | relative_url }}) or find me on [GitHub](https://github.com/necronet) and [LinkedIn](https://www.linkedin.com/in/ayerdisdeveloper).
+Explore my [portfolio]({{ '/portfolio/' | relative_url }}) or find me on [GitHub](https://github.com/necronet) and [LinkedIn](https://www.linkedin.com/in/ayerdisdeveloper).
